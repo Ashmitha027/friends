@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sorry Naren ❤️</title>
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial,Helvetica,sans-serif;
+}
+
+body{
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+background:linear-gradient(135deg,#0f172a,#1e293b,#000);
+overflow:hidden;
+}
+
+canvas{
+position:fixed;
+top:0;
+left:0;
+z-index:-1;
+}
+
+.card{
+width:90%;
+max-width:800px;
+padding:40px;
+background:rgba(255,255,255,.08);
+backdrop-filter:blur(15px);
+border-radius:20px;
+box-shadow:0 0 25px rgba(255,255,255,.2);
+color:white;
+text-align:center;
+}
+
+h1{
+font-size:45px;
+color:#ff4d6d;
+margin-bottom:20px;
+}
+
+h2{
+margin-bottom:20px;
+color:#ffd166;
+}
+
+#typing{
+font-size:20px;
+line-height:1.8;
+min-height:330px;
+white-space:pre-wrap;
+}
+
+button{
+margin-top:25px;
+padding:15px 35px;
+font-size:18px;
+border:none;
+border-radius:30px;
+background:#ff4d6d;
+color:white;
+cursor:pointer;
+transition:.3s;
+}
+
+button:hover{
+transform:scale(1.1);
+background:#ff1f4b;
+}
+
+.hidden{
+display:none;
+}
+
+.final{
+font-size:28px;
+margin-top:25px;
+color:#7CFC00;
+animation:glow 1s infinite alternate;
+}
+
+@keyframes glow{
+from{text-shadow:0 0 5px #7CFC00;}
+to{text-shadow:0 0 25px #7CFC00;}
+}
+</style>
+
+</head>
+<body>
+
+<canvas id="canvas"></canvas>
+
+<div class="card">
+
+<h1>Dear Naren Prasad ❤️</h1>
+
+<h2>A Small Message From My Heart...</h2>
+
+<p id="typing"></p>
+
+<button onclick="showFinal()">Click Here</button>
+
+<div id="final" class="final hidden">
+😊 Thank You For Reading.<br><br>
+I truly hope we can talk again.<br>
+I miss our conversations.<br><br>
+❤️ Friends Again?
+</div>
+
+</div>
+
+<script>
+
+const text=`Hi Naren,
+
+I still remember seeing you for the very first time during the Selection Camp.
+
+At that time, we were not close.
+
+But everything changed during this year's CATC Camp.
+
+We became good friends, and honestly...
+you brought so much happiness into my days.
+
+I always enjoyed talking with you,
+laughing with you,
+and spending time with you.
+
+You became someone very special to me.
+
+Unfortunately...
+
+A small misunderstanding made both of us silent.
+
+I never wanted this distance between us.
+
+If I hurt you in any way,
+I'm really very sorry.
+
+I don't want our friendship to end because of one misunderstanding.
+
+I truly miss talking to you.
+
+You once started our conversations,
+and today...
+I'm taking the first step.
+
+Can we please leave this misunderstanding behind and talk again?
+
+No matter what happened,
+I'll always be thankful for the happiness you gave me.
+
+I'm sorry, Naren.
+
+❤️`;
+
+let i=0;
+
+function typing(){
+if(i<text.length){
+document.getElementById("typing").innerHTML+=text.charAt(i);
+i++;
+setTimeout(typing,35);
+}
+}
+
+typing();
+
+function showFinal(){
+document.getElementById("final").classList.remove("hidden");
+}
+
+// Background animation
+const canvas=document.getElementById("canvas");
+const ctx=canvas.getContext("2d");
+
+canvas.width=window.innerWidth;
+canvas.height=window.innerHeight;
+
+let hearts=[];
+
+for(let i=0;i<80;i++){
+hearts.push({
+x:Math.random()*canvas.width,
+y:Math.random()*canvas.height,
+r:Math.random()*3+1,
+d:Math.random()*1
+});
+}
+
+function draw(){
+ctx.clearRect(0,0,canvas.width,canvas.height);
+ctx.fillStyle="rgba(255,77,109,.8)";
+ctx.beginPath();
+
+for(let h of hearts){
+ctx.moveTo(h.x,h.y);
+ctx.arc(h.x,h.y,h.r,0,Math.PI*2);
+}
+
+ctx.fill();
+move();
+requestAnimationFrame(draw);
+}
+
+function move(){
+for(let h of hearts){
+h.y-=h.d;
+if(h.y<0){
+h.y=canvas.height;
+h.x=Math.random()*canvas.width;
+}
+}
+}
+
+draw();
+
+</script>
+
+</body>
+</html>
